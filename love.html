@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+               initial-scale=1.0,
+               maximum-scale=1.0,
+               user-scalable=no">
+
+<title>رسالة خاصة ❤️</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    overflow: hidden;
+
+    font-family:
+        Arial,
+        Tahoma,
+        sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            #9d2164 0%,
+            #4b0737 40%,
+            #17000f 100%
+        );
+
+    color: white;
+}
+
+
+
+.lock-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100dvh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding:
+        20px;
+
+    z-index: 100;
+
+    background:
+        rgba(10,0,8,.35);
+
+    backdrop-filter:
+        blur(10px);
+}
+
+
+.lock-box {
+
+    width: 100%;
+
+    max-width: 420px;
+
+    padding:
+        32px 22px;
+
+    text-align: center;
+
+    border-radius: 28px;
+
+    background:
+        rgba(255,255,255,.09);
+
+    border:
+        1px solid
+        rgba(255,255,255,.18);
+
+    backdrop-filter:
+        blur(18px);
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,.55);
+
+    animation:
+        appear .9s ease;
+}
+
+
+@keyframes appear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(.94);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+
+.lock-heart {
+
+    font-size:
+        clamp(55px, 16vw, 75px);
+
+    line-height: 1;
+
+    margin-bottom:
+        18px;
+
+    animation:
+        heartbeat 1.2s infinite;
+}
+
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+
+
+.lock-box h1 {
+
+    font-size:
+        clamp(25px, 7vw, 34px);
+
+    line-height: 1.4;
+
+    margin-bottom:
+        12px;
+}
+
+
+.lock-box p {
+
+    font-size:
+        clamp(15px, 4.2vw, 18px);
+
+    line-height: 1.9;
+
+    color:
+        #ffd9e9;
+}
+
+
+
+
+.password-input {
+
+    width: 100%;
+
+    height: 55px;
+
+    margin-top:
+        22px;
+
+    padding:
+        0 18px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    outline: none;
+
+    border-radius:
+        16px;
+
+    background:
+        rgba(255,255,255,.12);
+
+    color: white;
+
+    text-align: center;
+
+    font-size: 17px;
+
+    direction: ltr;
+}
+
+
+.password-input::placeholder {
+
+    color:
+        rgba(255,255,255,.65);
+}
+
+
+.password-input:focus {
+
+    border-color:
+        #ff78ac;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(255,90,150,.15);
+}
+
+
+
+
+.open-button {
+
+    width: 100%;
+
+    height: 55px;
+
+    margin-top:
+        14px;
+
+    border: none;
+
+    border-radius:
+        16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff397f,
+            #ff76ad
+        );
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px
+        rgba(255,50,120,.35);
+
+    transition:
+        transform .2s,
+        box-shadow .2s;
+}
+
+
+.open-button:active {
+
+    transform:
+        scale(.96);
+
+    box-shadow:
+        0 4px 15px
+        rgba(255,50,120,.25);
+}
+
+
+
+#error {
+
+    min-height:
+        25px;
+
+    margin-top:
+        12px;
+
+    color:
+        #ff9dc2;
+
+    font-size:
+        15px;
+}
+
+
+
+.content {
+
+    display: none;
+
+    width: 100%;
+
+    height: 100dvh;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    padding:
+        45px 18px 60px;
+
+    text-align: center;
+
+    animation:
+        pageShow 1.2s ease;
+}
+
+
+@keyframes pageShow {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(.94);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+    }
+}
+
+
+
+
+.title {
+
+    font-size:
+        clamp(30px, 9vw, 44px);
+
+    line-height: 1.3;
+
+    margin-bottom:
+        10px;
+
+    text-shadow:
+        0 0 20px
+        rgba(255,100,170,.6);
+}
+
+
+.subtitle {
+
+    font-size:
+        clamp(15px, 4.5vw, 19px);
+
+    line-height: 1.8;
+
+    color:
+        #ffd6e7;
+
+    margin-bottom:
+        35px;
+}
+
+
+
+.message {
+
+    width: 100%;
+
+    max-width:
+        650px;
+
+    margin:
+        30px auto;
+
+    padding:
+        30px 20px;
+
+    border-radius:
+        26px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    border:
+        1px solid
+        rgba(255,255,255,.18);
+
+    backdrop-filter:
+        blur(15px);
+
+    box-shadow:
+        0 15px 45px
+        rgba(0,0,0,.4);
+}
+
+
+.message-heart {
+
+    font-size:
+        48px;
+
+    animation:
+        heartbeat 1.3s infinite;
+}
+
+
+.message h2 {
+
+    font-size:
+        clamp(25px, 7vw, 32px);
+
+    margin:
+        15px 0 20px;
+}
+
+
+.message p {
+
+    font-size:
+        clamp(17px, 4.8vw, 20px);
+
+    line-height:
+        2;
+
+    color:
+        #ffe5f0;
+}
+
+
+.highlight {
+
+    color:
+        #ff91be;
+
+    font-weight:
+        bold;
+}
+
+
+
+
+.heart {
+
+    position: fixed;
+
+    bottom:
+        -50px;
+
+    z-index:
+        150;
+
+    pointer-events:
+        none;
+
+    animation:
+        floatHeart
+        linear
+        forwards;
+}
+
+
+@keyframes floatHeart {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    15% {
+
+        opacity:
+            .8;
+    }
+
+    100% {
+
+        transform:
+            translateY(-115dvh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+
+@media (max-width: 360px) {
+
+    .lock-box {
+
+        padding:
+            27px 17px;
+    }
+
+    .lock-heart {
+
+        font-size:
+            55px;
+    }
+
+    .lock-box h1 {
+
+        font-size:
+            25px;
+    }
+
+    .message {
+
+        padding:
+            25px 16px;
+    }
+
+}
+
+
+
+@media (min-width: 700px) {
+
+    .content {
+
+        padding-top:
+            70px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+
+<div
+    class="lock-screen"
+    id="lockScreen"
+>
+
+    <div class="lock-box">
+
+        <div class="lock-heart">
+            🔐❤️
+        </div>
+
+        <h1>
+            رسالة خاصة لـ چنچونتي
+        </h1>
+
+        <p>
+            الرسالة دي ليكي إنتِ بس 👀
+            <br>
+            اكتبي كلمة السر وافتحيها ❤️
+        </p>
+
+
+        <input
+            class="password-input"
+            type="password"
+            id="password"
+            placeholder="اكتبي كلمة السر"
+            autocomplete="off"
+        >
+
+
+        <button
+            class="open-button"
+            onclick="unlock()"
+        >
+            افتحي الرسالة ❤️
+        </button>
+
+
+        <div id="error"></div>
+
+    </div>
+
+</div>
+
+
+
+<div
+    class="content"
+    id="content"
+>
+
+    <h1 class="title">
+        چنچونتي ❤️
+    </h1>
+
+    <p class="subtitle">
+        أخيرًا وصلتي للرسالة السرية 🫣
+    </p>
+
+
+    <div class="message">
+
+        <div class="message-heart">
+            💗
+        </div>
+
+        <h2>
+            رسالة ليكي
+        </h2>
+
+        <p>
+
+            مش عارف إمتى بالظبط
+            بدأتي تبقي شخص مهم بالنسبة لي...
+
+            <br><br>
+
+            بس اللي أعرفه إن وجودك
+            بقى بيخلّي اليوم أحلى.
+
+            <br><br>
+
+            بحب كلامنا،
+            وضحكتنا،
+            والهزار اللي بينا...
+
+            <br><br>
+
+            والأجمل إني بحس
+            إني على طبيعتي معاكي.
+
+            <br><br>
+
+            <span class="highlight">
+
+                چنچونتي...
+                إنتِ مش شخص عادي بالنسبة لي. ❤️
+
+            </span>
+
+            <br><br>
+
+            بحبك ❤️
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+
+
+const correctPassword =
+    "نونتي";
+
+
+function unlock() {
+
+    const input =
+        document.getElementById("password");
+
+    const error =
+        document.getElementById("error");
+
+
+    if (
+        input.value ===
+        correctPassword
+    ) {
+
+        document
+            .getElementById("lockScreen")
+            .style.display =
+            "none";
+
+
+        document
+            .getElementById("content")
+            .style.display =
+            "block";
+
+
+        startHearts();
+
+    }
+
+    else {
+
+        error.textContent =
+            "كلمة السر مش صح 😌❤️";
+
+        input.value = "";
+
+        input.focus();
+
+    }
+
+}
+
+
+document
+    .getElementById("password")
+    .addEventListener(
+        "keydown",
+        function(event) {
+
+            if (
+                event.key ===
+                "Enter"
+            ) {
+
+                unlock();
+
+            }
+
+        }
+    );
+
+
+function startHearts() {
+
+    setInterval(
+        createHeart,
+        600
+    );
+
+}
+
+
+function createHeart() {
+
+    const heart =
+        document.createElement("div");
+
+
+    heart.className =
+        "heart";
+
+
+    const heartList = [
+        "❤️",
+        "💗",
+        "💖",
+        "💕",
+        "💘"
+    ];
+
+
+    heart.textContent =
+        heartList[
+            Math.floor(
+                Math.random() *
+                heartList.length
+            )
+        ];
+
+
+    heart.style.left =
+        Math.random() *
+        100 +
+        "vw";
+
+
+    heart.style.fontSize =
+        (16 +
+        Math.random() * 25) +
+        "px";
+
+
+    heart.style.animationDuration =
+        (5 +
+        Math.random() * 4) +
+        "s";
+
+
+    document.body
+        .appendChild(heart);
+
+
+    setTimeout(
+        function() {
+
+            heart.remove();
+
+        },
+        9000
+    );
+
+}
+
+
+</script>
+
+</body>
+
+</html>
